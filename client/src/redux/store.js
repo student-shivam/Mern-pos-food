@@ -4,9 +4,11 @@ import thunk from "redux-thunk";
 
 import { composeWithDevTools } from "redux-devtools-extension";
 import { rootReducer } from "./rootReducer";
+import apiReducer from "./apiSlice"; 
 
 const finalReducer = combineReducers({
   rootReducer,
+  api:apiReducer,
 });
 
 const intialState = {

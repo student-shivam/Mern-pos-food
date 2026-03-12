@@ -12,7 +12,8 @@ const CutomerPage = () => {
         type: "SHOW_LOADING",
       });
       const { data } = await axios.get("/api/bills/get-bills");
-      setBillsData(data);
+      const sortedData = data.sort((a, b) => new Date(b.date) - new Date(a.date));
+      setBillsData(sortedData);
       dispatch({ type: "HIDE_LOADING" });
       console.log(data);
     } catch (error) {
@@ -37,7 +38,7 @@ const CutomerPage = () => {
 
   return (
     <DefaultLayout>
-      <h1>Cutomer Page</h1>
+      <h1 style={{ color: 'var(--text-primary)' }}>Customer Page</h1>
       <Table
         columns={columns}
         dataSource={billsData}

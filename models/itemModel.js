@@ -18,8 +18,12 @@ const itemSchema = mongoose.Schema(
       type: String,
       required: true,
     },
+    quantity: {
+      type: Number,
+      default: 100,
+    },
   },
-  { timestamp: true }
+  { timestamps: true }
 );
 
 const Items = mongoose.model("Items", itemSchema);

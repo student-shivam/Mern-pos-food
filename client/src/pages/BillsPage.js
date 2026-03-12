@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from "react";
 import DefaultLayout from "../components/DefaultLayout";
 import { useDispatch } from "react-redux";
 import { EyeOutlined } from "@ant-design/icons";
-import ReactToPrint from "react-to-print";
+
 import { useReactToPrint } from "react-to-print";
 import axios from "axios";
 import { Modal, Button, Table } from "antd";
@@ -19,7 +19,8 @@ const BillsPage = () => {
         type: "SHOW_LOADING",
       });
       const { data } = await axios.get("/api/bills/get-bills");
-      setBillsData(data);
+      const sortedData = data.sort((a, b) => new Date(b.date) - new Date(a.date));
+      setBillsData(sortedData);
       dispatch({ type: "HIDE_LOADING" });
       console.log(data);
     } catch (error) {
@@ -41,7 +42,7 @@ const BillsPage = () => {
   const columns = [
     { title: "ID ", dataIndex: "_id" },
     {
-      title: "Cutomer Name",
+      title: "Customer Name",
       dataIndex: "customerName",
     },
     { title: "Contact No", dataIndex: "customerNumber" },
@@ -69,16 +70,16 @@ const BillsPage = () => {
   return (
     <DefaultLayout>
       <div className="d-flex justify-content-between">
-        <h1>Invoice list</h1>
+        <h1 style={{ color: 'var(--text-primary)' }}>Past Bills List</h1>
       </div>
 
-      <Table columns={columns} dataSource={billsData} bordered />
+      <Table columns={columns} dataSource={billsData} bordered scroll={{ x: 600 }} />
 
       {popupModal && (
         <Modal
           width={400}
           pagination={false}
-          title="Invoice Details"
+          title="Bill Details"
           visible={popupModal}
           onCancel={() => {
             setPopupModal(false);
@@ -90,8 +91,8 @@ const BillsPage = () => {
             <center id="top">
               <div className="logo" />
               <div className="info">
-                <h2>Techinfo YT POS</h2>
-                <p> Contact : 123456 | Mumbai Maharashtra</p>
+                <h2>Ravindra Pos</h2>
+                <p> Contact : 7706876498| Noida Uttar Pradesh</p>
               </div>
               {/*End Info*/}
             </center>
@@ -156,7 +157,7 @@ const BillsPage = () => {
                         <h2>tax</h2>
                       </td>
                       <td className="payment">
-                        <h2>${selectedBill.tax}</h2>
+                        <h2>₹{selectedBill.tax}</h2>
                       </td>
                     </tr>
                     <tr className="tabletitle">
@@ -167,7 +168,7 @@ const BillsPage = () => {
                       </td>
                       <td className="payment">
                         <h2>
-                          <b>${selectedBill.totalAmount}</b>
+                          <b>₹{selectedBill.totalAmount}</b>
                         </h2>
                       </td>
                     </tr>
@@ -180,7 +181,7 @@ const BillsPage = () => {
                   <strong>Thank you for your order!</strong> 10% GST application
                   on total amount.Please note that this is non refundable amount
                   for any assistance please write email
-                  <b> help@mydomain.com</b>
+                  <b> indicorp@gmail.com</b>
                 </p>
               </div>
             </div>

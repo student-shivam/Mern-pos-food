@@ -2,15 +2,22 @@ const express = require("express");
 const {
   loginController,
   registerController,
+  updateProfileController,
+  updatePasswordController,
 } = require("./../controllers/userController");
 
 const router = express.Router();
 
-//routes
-//Method - get
+//Method - POST
 router.post("/login", loginController);
 
-//MEthod - POST
+//Method - POST
 router.post("/register", registerController);
+
+//Method - POST
+router.post("/update-profile", updateProfileController);
+
+//Method - POST
+router.post("/update-password", updatePasswordController);
 
 module.exports = router;

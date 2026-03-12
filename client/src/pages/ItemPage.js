@@ -123,13 +123,13 @@ const ItemPage = () => {
   return (
     <DefaultLayout>
       <div className="d-flex justify-content-between">
-        <h1>Item List</h1>
+        <h1 style={{ color: 'var(--text-primary)' }}>Item List</h1>
         <Button type="primary" onClick={() => setPopupModal(true)}>
           Add Item
         </Button>
       </div>
 
-      <Table columns={columns} dataSource={itemsData} bordered />
+      <Table columns={columns} dataSource={itemsData} bordered scroll={{ x: 600 }} />
 
       {popupModal && (
         <Modal

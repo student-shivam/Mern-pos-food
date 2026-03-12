@@ -32,10 +32,19 @@ const billSchema = mongoose.Schema(
     },
     date: {
       type: Date,
-      default: Date.now(),
+      default: Date.now,
+    },
+    userId: {
+      type: String,
+      required: false,
+    },
+    status: {
+      type: String,
+      enum: ["Pending", "Processing", "Completed", "Cancelled"],
+      default: "Pending",
     },
   },
-  { timestamp: true }
+  { timestamps: true }
 );
 
 const Bills = mongoose.model("bills", billSchema);
